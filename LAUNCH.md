@@ -4,7 +4,7 @@
 - **Target URL**: https://news.ycombinator.com/submit
 - **Timing**: Tuesday or Wednesday at 8:15 AM EST (12:15 UTC)
 - **Title**: `Show HN: Auto-Rig Web – Zero-click 3D humanoid rigging in a Web Worker`
-- **URL**: `https://github.com/nff747/auto-rig-web`
+- **URL**: `https://github.com/n1khy/auto-rig-web`
 - **First Comment**:
 ```markdown
 Hey HN,
@@ -17,7 +17,7 @@ Drop in any raw .obj or .gltf:
 - Real-time CCDIK solver at 60 FPS
 - Zero main-thread blocking (SharedArrayBuffer)
 
-Repo: https://github.com/nff747/auto-rig-web
+Repo: https://github.com/n1khy/auto-rig-web
 License: MIT (commercial use welcome with credit)
 ```
 
@@ -34,7 +34,7 @@ Drop any .obj/.gltf -> rigged mesh in 500ms.
 - Real-time CCDIK solver (60 FPS)
 - 100% client-side (MIT)
 
-https://github.com/nff747/auto-rig-web
+https://github.com/n1khy/auto-rig-web
 
 #threejs #webgl
 ```
@@ -55,6 +55,6 @@ I built **auto-rig-web** — an open-source library that rigs humanoid 3D meshes
 - Computes capsule-distance vertex skin weights procedurally
 - Real-time CCDIK solver for interactive posing
 
-GitHub: https://github.com/nff747/auto-rig-web  
+GitHub: https://github.com/n1khy/auto-rig-web  
 License: MIT (commercial use welcome with credit)
 ```
