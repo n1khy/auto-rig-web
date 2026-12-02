@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nff747/auto-rig-web.git"
+    "url": "git+https://github.com/n1khy/auto-rig-web.git"
   },
   "keywords": [
     "threejs",
@@ -58,7 +58,7 @@
     "test": "test"
   },
   "bugs": {
-    "url": "https://github.com/nff747/auto-rig-web/issues"
+    "url": "https://github.com/n1khy/auto-rig-web/issues"
   },
   "homepage": "https://lunarparadox.com"
 }
