@@ -1,0 +1,6 @@
+services:
+  auto-rig-web:
+    build: .
+    container_name: auto-rig-web-dev
+    volumes:
+      - .:/app
