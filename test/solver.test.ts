@@ -11,7 +11,6 @@ describe('WeightSolver', () => {
         const weights = WeightSolver.solve([v], [b]);
         expect(weights.get(0)?.[0]).toBe(1);
     });
-});
 
     it('solves bounded weights clamped to max 4 influences and normalized to 1.0', () => {
         const v = new Vertex(new Vec3(0, 0, 0), 10);
@@ -39,3 +38,4 @@ describe('WeightSolver', () => {
         expect(influence!.indices[0]).toBe(0);
         expect(influence!.weights[0]).toBeGreaterThan(influence!.weights[1]);
     });
+});

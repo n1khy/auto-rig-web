@@ -74,7 +74,7 @@ export class ProceduralIK {
         q1.setFromUnitVectors(vToEffector, vToTarget);
         
         // Apply influence
-        q2.slerp(q1, influence);
+        q2.identity().slerp(q1, influence);
         
         // Apply rotation in world space, convert back to local space
         const worldQuat = bone.getWorldQuaternion(new THREE.Quaternion());
