@@ -60,5 +60,11 @@
   "bugs": {
     "url": "https://github.com/n1khy/auto-rig-web/issues"
   },
-  "homepage": "https://lunarparadox.com"
+  "homepage": "https://lunarparadox.com",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ]
 }
