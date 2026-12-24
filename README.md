@@ -1,5 +1,8 @@
 # auto-rig-web
 
+[![CI](https://github.com/n1khy/auto-rig-web/actions/workflows/ci.yml/badge.svg)](https://github.com/n1khy/auto-rig-web/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Browser-local character rigging for Three.js using a Web Worker, optional `onnxruntime-web` joint inference with procedural fallback, inverse-distance skin weighting, and a CCDIK solver.
 
 ## Status
