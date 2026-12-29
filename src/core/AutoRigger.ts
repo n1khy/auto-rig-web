@@ -30,6 +30,8 @@ export class AutoRigger {
     
     this.worker.onmessage = (e) => this.handleWorkerMessage(e);
     this.worker.onerror = (e) => {
+      const message = e instanceof ErrorEvent && e.message ? e.message : 'Worker crashed or failed to load.';
+      this.rejectAllPending(new Error(`[AutoRig] ${message}`));
       console.error('[AutoRig] Worker error:', e);
     };
 
@@ -62,12 +64,36 @@ export class AutoRigger {
     }
   }
 
+  private rejectAllPending(error: Error): void {
+    for (const [, req] of this.pendingRequests) {
+      req.reject(error);
+    }
+    this.pendingRequests.clear();
+  }
+
   private postWorkerMessage(type: string, payload: any, transfers: Transferable[] = []): Promise<any> {
+    if (!this.worker) {
+      return Promise.reject(new Error('[AutoRig] Engine not initialized or already disposed.'));
+    }
     return new Promise((resolve, reject) => {
       const msgId = ++this.msgIdCounter;
       this.pendingRequests.set(msgId, { resolve, reject });
       this.worker!.postMessage({ type, payload, msgId }, transfers);
     });
+  }
+
+  /**
+   * Terminates the rigging worker and rejects any in-flight requests.
+   * Safe to call multiple times.
+   */
+  dispose(): void {
+    if (this.worker) {
+      this.worker.terminate();
+      this.worker = null;
+    }
+    this.isInitialized = false;
+    this.activeSkeleton = undefined;
+    this.rejectAllPending(new Error('[AutoRig] Engine disposed.'));
   }
 
   /**
@@ -81,7 +107,11 @@ export class AutoRigger {
     console.log('[AutoRig] Analyzing topology & detecting joints in Worker...');
     
     const geometry = mesh.geometry;
-    const positions = geometry.attributes.position.array as Float32Array;
+    const positionAttr = geometry?.attributes?.position;
+    if (!positionAttr || positionAttr.array.length === 0) {
+      throw new Error('[AutoRig] Mesh geometry is missing a non-empty position attribute.');
+    }
+    const positions = positionAttr.array as Float32Array;
     const vertexCount = positions.length / 3;
 
     const isSABSupported = typeof SharedArrayBuffer !== 'undefined' && 
