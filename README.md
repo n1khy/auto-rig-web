@@ -1,9 +1,10 @@
 # auto-rig-web
 
 [![CI](https://github.com/n1khy/auto-rig-web/actions/workflows/ci.yml/badge.svg)](https://github.com/n1khy/auto-rig-web/actions/workflows/ci.yml)
+[![Studio](https://img.shields.io/badge/Live%20Studio-GitHub%20Pages-0a84ff.svg)](https://n1khy.github.io/auto-rig-web/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Browser-local character rigging for Three.js using a Web Worker, optional `onnxruntime-web` joint inference with procedural fallback, inverse-distance skin weighting, and a CCDIK solver.
+Browser-local character rigging for Three.js using a Web Worker, optional `onnxruntime-web` joint inference with procedural fallback, inverse-distance skin weighting, and a CCDIK solver. **Zero uploads** — everything runs locally in the browser, including the drag-and-drop `.glb` → rigged `.glb` studio.
 
 ## Status
 
@@ -91,9 +92,10 @@ All exports come from `src/index.ts`:
 ## Development
 
 ```bash
-npm test       # vitest run
+npm test           # vitest run
 npm run typecheck  # tsc --noEmit
-npm run build  # tsup src/index.ts src/worker/rigWorker.ts --format cjs,esm --dts
+npm run build      # tsup src/index.ts src/worker/rigWorker.ts --format cjs,esm --dts
+npm run build:app  # vite build app --base=./ --outDir=dist-app
 ```
 
 ## License

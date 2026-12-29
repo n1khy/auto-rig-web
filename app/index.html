@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>auto-rig-web — Local Browser Character Rigging</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <div id="viewport" class="viewport" aria-label="3D character rigging viewport"></div>
+
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <div class="drop-card">Drop a .glb or .gltf character to load locally</div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>auto-rig-web</h1>
+        <span class="sub">100% browser-local · zero upload</span>
+      </div>
+      <div class="top-actions">
+        <a class="link" href="https://github.com/n1khy/auto-rig-web" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <aside class="panel" aria-label="Rigging controls">
+      <section class="group">
+        <div class="group-title">Model</div>
+        <div class="stack">
+          <button id="sample-btn" class="btn btn-primary" type="button">Load Sample Character</button>
+          <label class="btn file-btn" for="file-input">Import .glb / .gltf</label>
+          <input id="file-input" type="file" accept=".glb,.gltf" hidden />
+        </div>
+        <p class="hint">Or drag and drop a model anywhere onto the viewport.</p>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Rig</div>
+        <div class="stack">
+          <button id="rig-btn" class="btn btn-accent" type="button" disabled>Auto-Rig Character</button>
+          <div class="row">
+            <label for="radius-input" class="small">Weight falloff</label>
+            <span id="radius-value" class="mono small">0.28</span>
+          </div>
+          <input id="radius-input" class="slider" type="range" min="0.08" max="0.80" step="0.02" value="0.28" />
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Inspect</div>
+        <div class="stack">
+          <button id="skeleton-btn" class="btn" type="button" disabled>Show Skeleton</button>
+          <button id="pose-btn" class="btn" type="button" disabled>Test Pose: Off</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Export</div>
+        <button id="export-btn" class="btn" type="button" disabled>Download Rigged .glb</button>
+      </section>
+
+      <dl class="stats">
+        <div>
+          <dt>Vertices</dt>
+          <dd id="stat-verts" class="mono">—</dd>
+        </div>
+        <div>
+          <dt>Bones</dt>
+          <dd id="stat-bones" class="mono">—</dd>
+        </div>
+        <div>
+          <dt>Rig time</dt>
+          <dd id="stat-time" class="mono">—</dd>
+        </div>
+      </dl>
+
+      <div id="status" class="status mono" role="status">Load the sample character or drop a .glb file.</div>
+    </aside>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

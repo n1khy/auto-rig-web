@@ -1,6 +1,7 @@
 export * from './types';
 export * from './core/AutoRigger';
 export * from './core/Rig';
+export * from './core/ProceduralRig';
 export * from './core/Skinning';
 export * from './ik/ProceduralIK';
 export * from './topology/MeshAnalyzer';
