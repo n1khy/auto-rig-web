@@ -41,10 +41,10 @@
     "three": ">=0.160.0"
   },
   "dependencies": {
-    "@types/node": "^26.6.2",
     "onnxruntime-web": "^1.18.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.2",
     "@types/three": "^0.169.0",
     "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^9.0.0",

@@ -7,7 +7,7 @@ Browser-local character rigging for Three.js using a Web Worker, optional `onnxr
 
 ## Status
 
-Early library (`0.1.0`). When no `.onnx` model is available at `modelPath`, the worker falls back to procedural bipedal joint placement from the mesh bounding box. `Skinning` in `src/core/Skinning.ts` is currently a placeholder class.
+Early library (`0.1.0`). When no `.onnx` model is available at `modelPath`, the worker falls back to procedural bipedal joint placement from the mesh bounding box.
 
 ## Install
 
@@ -70,7 +70,7 @@ All exports come from `src/index.ts`:
   - `solve(skeleton: THREE.Skeleton): void`
 - `Rig`
   - `addBone(bone: Bone)`, `findBone(name: string)`, `getRootBones()`, `getBoneCount()`, `validateHierarchy()`
-- `Skinning` — empty placeholder class.
+- `Skinning.computeBuffers(vertices, bones, options?)` — returns normalized, finite `Uint16Array` `skinIndices` and `Float32Array` `skinWeights` buffers clamped to `maxInfluences` (default `4`).
 
 ### Math & Geometry Helpers
 
